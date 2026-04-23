@@ -82,7 +82,7 @@ while (true)
         }
     }
     Console.WriteLine("-----------------------------");
-    System.Console.Write("Deseja continuar? s/N");
+    System.Console.Write("Deseja continuar? s/N ");
     string continuar = Console.ReadLine().ToUpper;
     if (continuar != "S")
         break;
