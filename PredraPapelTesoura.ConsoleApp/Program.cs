@@ -1,0 +1,89 @@
+﻿using System.Security.Cryptography;
+
+const int ESCOLHA_PEDRA = 1;
+const int ESCOLHA_PAPEL = 2;
+const int ESCOLHA_TESOURA = 3;
+
+while (true)
+{
+    int escolhaJogador = 0;
+    do
+    {
+        Console.Clear();
+        Console.WriteLine("-----------------------------");
+        Console.WriteLine("Pedra, Papel, Tesoura");
+        Console.WriteLine("-----------------------------");
+        Console.WriteLine("1 - Pedra");
+        Console.WriteLine("2 - Papel");
+        Console.WriteLine("3 - Tesoura");
+        Console.WriteLine("-----------------------------");
+
+        Console.Write("Digite uma opção válida: ");
+        string? strEscolhaJogador = Console.ReadLine();
+        Console.WriteLine("-----------------------------");
+
+
+        if (strEscolhaJogador == "1" || strEscolhaJogador == "2" || strEscolhaJogador == "3")
+        {
+            escolhaJogador = Convert.ToInt32(strEscolhaJogador);
+            break;
+        }
+    } while (true);
+
+    int escolhaComputador = RandomNumberGenerator.GetInt32(1, 4);
+
+    if (escolhaJogador == escolhaComputador)
+    {
+        System.Console.WriteLine("Empate!");
+    }
+    else if (escolhaJogador == ESCOLHA_PEDRA)
+    {
+        System.Console.Write("Pedra vs ");
+
+        if (escolhaComputador == ESCOLHA_PAPEL)
+        {
+            System.Console.WriteLine("Papel");
+            System.Console.WriteLine("O computador venceu!");
+        }
+        else if (escolhaComputador == ESCOLHA_TESOURA)
+        {
+            System.Console.WriteLine("Tesoura");
+            System.Console.WriteLine("Você venceu!");
+        }
+    }
+    else if (escolhaJogador == ESCOLHA_PAPEL)
+    {
+        System.Console.Write("Papel vs ");
+
+        if (escolhaComputador == ESCOLHA_PEDRA)
+        {
+            System.Console.WriteLine("Pedra");
+            System.Console.WriteLine("Você venceu!");
+        }
+        else if (escolhaComputador == ESCOLHA_TESOURA)
+        {
+            System.Console.WriteLine("Tesoura");
+            System.Console.WriteLine("O computador venceu!");
+        }
+    }
+    else if (escolhaJogador == ESCOLHA_TESOURA)
+    {
+        System.Console.Write("Tesoura vs ");
+
+        if (escolhaComputador == ESCOLHA_PEDRA)
+        {
+            System.Console.WriteLine("Pedra");
+            System.Console.WriteLine("O computador venceu");
+        }
+        else if (escolhaComputador == ESCOLHA_PAPEL)
+        {
+            System.Console.WriteLine("Papel");
+            System.Console.WriteLine("Você venceu!");
+        }
+    }
+    Console.WriteLine("-----------------------------");
+    System.Console.Write("Deseja continuar? s/N");
+    string continuar = Console.ReadLine().ToUpper;
+    if (continuar != "S")
+        break;
+}
